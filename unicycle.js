@@ -1,7 +1,8 @@
 addEventListener("load", main);
 
 // initialize motion constants
-const impulse = 0.3;
+const impulseMean = 0.24;
+const impulseRange = 0.01;
 const deceleration = -0.0002;
 const maximumVelocity = 1.25;
 
@@ -74,10 +75,15 @@ function accelerate() {
     const currentTime = Date.now();
     const elapsedTime = Math.min(currentTime - initialTime, motionDuration);
 
-    // store the current state as the new initial state and update the velocity
+    // store the current state as the new initial state
     initialPosition = position(elapsedTime);
     initialVelocity = velocity(elapsedTime);
-    initialVelocity += impulse * (1 - initialVelocity / maximumVelocity);
+
+    // generate a random impulse
+    const impulse = (Math.random() * 2 - 1) * impulseRange + impulseMean;
+
+    // update the velocity
+    initialVelocity += impulse * (maximumVelocity - initialVelocity);
 
     initialTime = currentTime;
     motionDuration = -initialVelocity / deceleration;
